@@ -1,0 +1,14 @@
+PRODUCT-TYPE CODING RULES (two coders, independently, before discussing)
+H = the product is bought mainly for pleasure, sensory experience, appearance or self-expression.
+U = the product is bought mainly to perform a function or solve a practical problem.
+MIXED = clearly both. UNCLEAR = the text does not tell you what the product is.
+Code the PRODUCT, not the reviewer's emotion: "I love it!" about a phone charger is still U.
+If the product is ambiguous, you may look up the parent_asin on Amazon or in the product metadata; record Y in the metadata column.
+Ratings and helpful votes are deliberately hidden. Do not look them up.
+After both coders finish, run the agreement cell in the notebook (percentage agreement and Cohen's kappa) BEFORE reconciling.
+Even perfect agreement shows only that the category label is reasonable; it cannot separate product-type effects from other category differences.
+
+TEXT-VARIABLE VALIDATION
+Each *_flagged_25.csv holds 25 reviews the dictionary flagged; *_unflagged_25.csv holds 25 it did not.
+Answer the question in each row. Precision = share of flagged reviews judged correct.
+The unflagged files show examples of missed cases; 25 rows are too few to estimate recall reliably.

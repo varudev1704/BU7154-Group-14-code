@@ -1,0 +1,7 @@
+category,variable,flagged %,files
+All_Beauty,contrast_marker,26.6,All_Beauty_contrast_marker_flagged_25.csv / _unflagged_25.csv
+All_Beauty,purchase_advice,6.6,All_Beauty_purchase_advice_flagged_25.csv / _unflagged_25.csv
+All_Beauty,absolutist_rate,24.2,All_Beauty_absolutist_rate_flagged_25.csv / _unflagged_25.csv
+Electronics,contrast_marker,27.4,Electronics_contrast_marker_flagged_25.csv / _unflagged_25.csv
+Electronics,purchase_advice,7.6,Electronics_purchase_advice_flagged_25.csv / _unflagged_25.csv
+Electronics,absolutist_rate,24.7,Electronics_absolutist_rate_flagged_25.csv / _unflagged_25.csv
