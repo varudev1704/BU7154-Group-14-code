@@ -1,0 +1,8 @@
+pandas==2.3.3
+numpy
+statsmodels==0.14.6
+scikit-learn
+scipy
+matplotlib
+openpyxl
+vaderSentiment==3.3.2
