@@ -1,0 +1,22 @@
+,IRR,CI_low,CI_high,p
+Intercept,0.227,0.159,0.322,0.0
+hedonic,1.202,0.784,1.843,0.399
+log_length_z,2.777,2.281,3.382,0.0
+extremity,1.229,1.087,1.39,0.001
+negative,1.572,1.234,2.001,0.0
+verified,1.018,0.781,1.325,0.897
+has_image,2.863,2.226,3.682,0.0
+age_years_z,1.226,1.166,1.29,0.0
+sentiment_z,0.921,0.849,1.0,0.051
+arousal_z,0.936,0.798,1.098,0.417
+I(arousal_z ** 2),1.008,0.982,1.035,0.553
+two_sided,1.043,0.913,1.191,0.537
+recommend,1.088,0.889,1.331,0.412
+absolutist_rate_z,0.957,0.913,1.004,0.073
+hedonic:log_length_z,0.786,0.646,0.956,0.016
+hedonic:extremity,1.045,0.881,1.24,0.612
+hedonic:negative,0.535,0.378,0.759,0.0
+hedonic:verified,1.647,1.199,2.262,0.002
+hedonic:has_image,0.846,0.629,1.137,0.267
+hedonic:sentiment_z,0.935,0.818,1.068,0.322
+hedonic:arousal_z,1.088,0.906,1.307,0.365

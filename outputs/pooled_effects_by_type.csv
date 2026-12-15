@@ -1,0 +1,15 @@
+Predictor,Type,IRR,lo,hi,p_diff
+log_length_z,Electronics (utilitarian),2.777,2.281,3.382,
+log_length_z,Beauty (hedonic),2.183,2.005,2.377,0.016
+extremity,Electronics (utilitarian),1.229,1.087,1.39,
+extremity,Beauty (hedonic),1.285,1.14,1.448,0.612
+negative,Electronics (utilitarian),1.572,1.234,2.001,
+negative,Beauty (hedonic),0.842,0.654,1.083,0.0
+verified,Electronics (utilitarian),1.018,0.781,1.325,
+verified,Beauty (hedonic),1.675,1.399,2.006,0.002
+has_image,Electronics (utilitarian),2.863,2.226,3.682,
+has_image,Beauty (hedonic),2.421,2.044,2.869,0.267
+sentiment_z,Electronics (utilitarian),0.921,0.849,1.0,
+sentiment_z,Beauty (hedonic),0.861,0.777,0.955,0.322
+arousal_z,Electronics (utilitarian),0.936,0.798,1.098,
+arousal_z,Beauty (hedonic),1.019,0.914,1.135,0.365
