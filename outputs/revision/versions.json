@@ -1,0 +1,10 @@
+{
+ "python": "3.9.6",
+ "pandas": "2.3.3",
+ "numpy": "2.0.2",
+ "statsmodels": "0.14.6",
+ "scikit-learn": "1.6.1",
+ "scipy": "1.13.1",
+ "vaderSentiment": "3.3.2",
+ "Warriner lexicon": "Warriner, Kuperman & Brysbaert (2013) norms, file Warriner_VAD_Lexicon.xlsx (column A.Mean.Sum)"
+}

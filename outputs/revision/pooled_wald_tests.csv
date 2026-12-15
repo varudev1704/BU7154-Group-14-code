@@ -1,0 +1,7 @@
+test,clustered Wald chi2,df,p
+Original baseline: 7 category interactions,44.93874352701252,7,1.4055606622981267e-07
+Aligned: 7 category interactions (main test),44.54664136332377,7,1.6746002926220285e-07
+"Secondary: hedonic x verified x extremity, hedonic x image x extremity, hedonic x arousal^2",3.623878969180029,3,0.3050472594909696
+Secondary: two three-way trust-cue terms only,1.7702287664972753,2,0.41266696839092687
+Secondary: hedonic x arousal^2 only,2.1181894145869165,1,0.14555853222410878
+"Aligned: LR (not cluster-robust, descriptive only)",233.60565399102052,7,8.502539876868183e-47

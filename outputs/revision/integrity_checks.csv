@@ -1,0 +1,21 @@
+,All_Beauty,Electronics
+rows,20000,20000
+sha256_canonical_csv,1707249670cfeb53a91217e2053568f301b56cd8bf0b5004048a9a3cc272d672,1379e209ba30394d77b9c74ca35e62c29635ca04e4267299b2b9ed5818a8e53c
+images: empty list [],18281,19064
+images: non-empty list,1719,936
+images: empty string,0,0
+images: null-like text,0,0
+images: other/malformed,0,0
+verified_purchase='true',18092,18431
+verified_purchase='false',1908,1569
+timestamp non-numeric,0,0
+timestamp min,2002-06-12,1999-10-18
+timestamp max,2023-09-09,2023-09-01
+timestamp in future (>2023-12-31),0,0
+duplicate rows (all columns),11,0
+duplicate user_id+parent_asin+timestamp,11,0
+duplicate user_id+parent_asin,12,0
+duplicate review text (non-empty),691,803
+empty user_id or parent_asin,0,0
+rating outside 1-5,0,0
+helpful_vote negative/non-integer,0,0

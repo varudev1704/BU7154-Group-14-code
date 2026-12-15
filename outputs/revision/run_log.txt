@@ -1,0 +1,307 @@
+VERSIONS {"python": "3.9.6", "pandas": "2.3.3", "numpy": "2.0.2", "statsmodels": "0.14.6", "scikit-learn": "1.6.1", "scipy": "1.13.1", "vaderSentiment": "3.3.2", "Warriner lexicon": "Warriner, Kuperman & Brysbaert (2013) norms, file Warriner_VAD_Lexicon.xlsx (column A.Mean.Sum)"}
+
+##### 7. DATA INTEGRITY
+All_Beauty example non-empty images value: [{'small_image_url': 'https://images-na.ssl-images-amazon.com/images/I/81StjrWbBeL._SL256_.jpg', 'medium_image_url': 'ht
+Electronics example non-empty images value: [{'small_image_url': 'https://images-na.ssl-images-amazon.com/images/I/71sOQPy31eL._SL256_.jpg', 'medium_image_url': 'ht
+category                                                                                       All_Beauty                                                       Electronics
+rows                                                                                                20000                                                             20000
+sha256_canonical_csv                     1707249670cfeb53a91217e2053568f301b56cd8bf0b5004048a9a3cc272d672  1379e209ba30394d77b9c74ca35e62c29635ca04e4267299b2b9ed5818a8e53c
+images: empty list []                                                                               18281                                                             19064
+images: non-empty list                                                                               1719                                                               936
+images: empty string                                                                                    0                                                                 0
+images: null-like text                                                                                  0                                                                 0
+images: other/malformed                                                                                 0                                                                 0
+verified_purchase='true'                                                                            18092                                                             18431
+verified_purchase='false'                                                                            1908                                                              1569
+timestamp non-numeric                                                                                   0                                                                 0
+timestamp min                                                                                  2002-06-12                                                        1999-10-18
+timestamp max                                                                                  2023-09-09                                                        2023-09-01
+timestamp in future (>2023-12-31)                                                                       0                                                                 0
+duplicate rows (all columns)                                                                           11                                                                 0
+duplicate user_id+parent_asin+timestamp                                                                11                                                                 0
+duplicate user_id+parent_asin                                                                          12                                                                 0
+duplicate review text (non-empty)                                                                     691                                                               803
+empty user_id or parent_asin                                                                            0                                                                 0
+rating outside 1-5                                                                                      0                                                                 0
+helpful_vote negative/non-integer                                                                       0                                                                 0
+
+non-finite absolutist_rate: {'All_Beauty': 0, 'Electronics': 0} | zero word_count: {'All_Beauty': 0, 'Electronics': 0}
+
+##### 3. MISSING AROUSAL
+      category   arousal      n  mean words  median words  mean helpful votes  share zero votes  mean rating  share negative (1-2*)  verified proportion  has image proportion  mean sentiment  mean age (years)
+0   All_Beauty  observed  19311     34.1530          20.0              0.9270            0.7298       3.9619                 0.2051               0.9024                0.0876          0.4718            4.4478
+1   All_Beauty   missing    689      4.1263           3.0              0.4673            0.8665       4.0711                 0.1814               0.9652                0.0392          0.0702            3.9097
+2  Electronics  observed  19261     45.8234          24.0              1.1031            0.7782       4.0872                 0.1787               0.9200                0.0483          0.4687            5.1566
+3  Electronics   missing    739      3.8024           3.0              0.1326            0.9229       4.5129                 0.0771               0.9608                0.0081          0.0899            4.5902
+  [All_Beauty no-arousal, complete cases] N=19311 converged=True finite SEs=True alpha=4.547 AIC=40092.0 BIC=40202.2
+  [All_Beauty no-arousal, all rows] N=20000 converged=True finite SEs=True alpha=4.715 AIC=41072.9 BIC=41183.5
+  [All_Beauty mean-fill + indicator, all rows] N=20000 converged=True finite SEs=True alpha=4.691 AIC=41036.4 BIC=41170.8
+  [All_Beauty primary, complete cases] N=19311 converged=True finite SEs=True alpha=4.545 AIC=40093.4 BIC=40219.3
+  [Electronics no-arousal, complete cases] N=19261 converged=True finite SEs=True alpha=4.979 AIC=34336.4 BIC=34446.5
+  [Electronics no-arousal, all rows] N=20000 converged=True finite SEs=True alpha=5.043 AIC=34887.3 BIC=34997.9
+  [Electronics mean-fill + indicator, all rows] N=20000 converged=True finite SEs=True alpha=5.029 AIC=34873.0 BIC=35007.4
+  [Electronics primary, complete cases] N=19261 converged=True finite SEs=True alpha=4.978 AIC=34329.6 BIC=34455.5
+specification                Mean-fill + missing indicator, all rows  No-arousal model, all rows  No-arousal model, complete cases  Primary (complete cases)
+category    term                                                                                                                                            
+All_Beauty  age_years_z                                        1.221                       1.213                             1.234                     1.235
+            arousal_missing                                    1.977                         NaN                               NaN                       NaN
+            extremity                                          1.317                       1.340                             1.239                     1.237
+            has_image                                          2.171                       2.189                             2.146                     2.151
+            log_length_z                                       2.113                       2.024                             2.105                     2.113
+            negative                                           0.861                       0.842                             0.843                     0.844
+            sentiment_z                                        0.866                       0.854                             0.862                     0.861
+            verified                                           1.705                       1.677                             1.660                     1.667
+Electronics age_years_z                                        1.215                       1.218                             1.216                     1.216
+            arousal_missing                                    1.654                         NaN                               NaN                       NaN
+            extremity                                          1.199                       1.194                             1.210                     1.211
+            has_image                                          1.472                       1.457                             1.480                     1.501
+            log_length_z                                       2.921                       2.847                             2.839                     2.864
+            negative                                           1.601                       1.582                             1.581                     1.584
+            sentiment_z                                        0.928                       0.918                             0.922                     0.926
+            verified                                           0.990                       0.993                             0.984                     0.970
+
+##### SEPARATE MODELS (primary, complete cases)
+  [All_Beauty primary NB] N=19311 converged=True finite SEs=True alpha=4.545 AIC=40093.4 BIC=40219.3
+  [Electronics primary NB] N=19261 converged=True finite SEs=True alpha=4.978 AIC=34329.6 BIC=34455.5
+       category                 term  VIF_full_design  VIF_base_only
+0    All_Beauty         log_length_z             1.71           1.63
+1    All_Beauty            extremity            11.14           1.17
+2    All_Beauty             negative             1.61           1.60
+3    All_Beauty             verified             8.36           1.06
+4    All_Beauty            has_image             9.52           1.07
+5    All_Beauty          age_years_z             1.05           1.04
+6    All_Beauty          sentiment_z             1.71           1.71
+7    All_Beauty            arousal_z             1.51           1.10
+8    All_Beauty    I(arousal_z ** 2)             1.57            NaN
+9    All_Beauty   verified:extremity            18.10            NaN
+10   All_Beauty  has_image:extremity             9.54            NaN
+11   All_Beauty      contrast_marker             1.43           1.43
+12   All_Beauty      purchase_advice             1.06           1.06
+13   All_Beauty    absolutist_rate_z             1.01           1.01
+14  Electronics         log_length_z             1.75           1.68
+15  Electronics            extremity            11.70           1.15
+16  Electronics             negative             1.48           1.48
+17  Electronics             verified             8.27           1.05
+18  Electronics            has_image            11.03           1.05
+19  Electronics          age_years_z             1.08           1.07
+20  Electronics          sentiment_z             1.53           1.52
+21  Electronics            arousal_z             1.43           1.05
+22  Electronics    I(arousal_z ** 2)             1.50            NaN
+23  Electronics   verified:extremity            19.19            NaN
+24  Electronics  has_image:extremity            11.03            NaN
+25  Electronics      contrast_marker             1.49           1.49
+26  Electronics      purchase_advice             1.07           1.07
+27  Electronics    absolutist_rate_z             1.01           1.01
+
+##### 2. CONDITIONAL IRRs (separate models)
+
+##### 2. ALIGNED POOLED MODELS
+  [pooled Original baseline additive] N=38572 converged=True finite SEs=True alpha=4.873 AIC=74660.5 BIC=74789.0
+  [pooled Original baseline interaction] N=38572 converged=True finite SEs=True alpha=4.742 AIC=74439.2 BIC=74627.5
+  [pooled Aligned additive] N=38572 converged=True finite SEs=True alpha=4.870 AIC=74659.0 BIC=74804.5
+  [pooled Aligned interaction] N=38572 converged=True finite SEs=True alpha=4.740 AIC=74439.4 BIC=74644.8
+  [pooled Aligned + secondary interactions] N=38572 converged=True finite SEs=True alpha=4.737 AIC=74437.9 BIC=74669.0
+                              model      N  params    LogLik       AIC       BIC  alpha
+0        Original baseline additive  38572      15 -37315.27  74660.55  74788.95   4.87
+1     Original baseline interaction  38572      22 -37197.59  74439.18  74627.50   4.74
+2                  Aligned additive  38572      17 -37312.49  74658.99  74804.51   4.87
+3               Aligned interaction  38572      24 -37195.69  74439.38  74644.83   4.74
+4  Aligned + secondary interactions  38572      27 -37191.95  74437.90  74669.03   4.74
+                                                                                          test  clustered Wald chi2  df             p
+0                                                   Original baseline: 7 category interactions            44.938744   7  1.405561e-07
+1                                                 Aligned: 7 category interactions (main test)            44.546641   7  1.674600e-07
+2  Secondary: hedonic x verified x extremity, hedonic x image x extremity, hedonic x arousal^2             3.623879   3  3.050473e-01
+3                                                Secondary: two three-way trust-cue terms only             1.770229   2  4.126670e-01
+4                                                          Secondary: hedonic x arousal^2 only             2.118189   1  1.455585e-01
+5                                           Aligned: LR (not cluster-robust, descriptive only)           233.605654   7  8.502540e-47
+             model                       term     category at extremity     IRR  CI_low  CI_high  p_within  p_difference
+0   Aligned pooled               log_length_z  Electronics               2.7752  2.2788   3.3799    0.0000        0.0167
+1   Aligned pooled               log_length_z   All_Beauty               2.1835  2.0048   2.3782    0.0000        0.0167
+2   Aligned pooled                   negative  Electronics               1.5768  1.2383   2.0077    0.0002        0.0004
+3   Aligned pooled                   negative   All_Beauty               0.8419  0.6536   1.0844    0.1826        0.0004
+4   Aligned pooled                sentiment_z  Electronics               0.9218  0.8491   1.0006    0.0518        0.3240
+5   Aligned pooled                sentiment_z   All_Beauty               0.8617  0.7766   0.9562    0.0050        0.3240
+6   Aligned pooled                  arousal_z  Electronics               0.9366  0.7983   1.0988    0.4216        0.3698
+7   Aligned pooled                  arousal_z   All_Beauty               1.0186  0.9138   1.1353    0.7394        0.3698
+8   Aligned pooled                   verified  Electronics            0  1.0046  0.6847   1.4741    0.9812        0.0023
+9   Aligned pooled                   verified   All_Beauty            0  1.6511  1.0971   2.4850    0.0162        0.0023
+10  Aligned pooled                   verified  Electronics            1  1.0128  0.7752   1.3232    0.9259        0.0023
+11  Aligned pooled                   verified   All_Beauty            1  1.6645  1.3136   2.1092    0.0000        0.0023
+12  Aligned pooled                   verified  Electronics            2  1.0210  0.7610   1.3698    0.8899        0.0023
+13  Aligned pooled                   verified   All_Beauty            2  1.6780  1.3901   2.0255    0.0000        0.0023
+14  Aligned pooled                  has_image  Electronics            0  2.1380  1.4873   3.0733    0.0000        0.2913
+15  Aligned pooled                  has_image   All_Beauty            0  1.8289  1.3157   2.5423    0.0003        0.2913
+16  Aligned pooled                  has_image  Electronics            1  2.5204  1.9523   3.2537    0.0000        0.2913
+17  Aligned pooled                  has_image   All_Beauty            1  2.1560  1.7780   2.6143    0.0000        0.2913
+18  Aligned pooled                  has_image  Electronics            2  2.9711  2.2898   3.8550    0.0000        0.2913
+19  Aligned pooled                  has_image   All_Beauty            2  2.5416  2.1084   3.0636    0.0000        0.2913
+20  Aligned pooled  extremity (no trust cues)  Electronics               1.2106  0.9812   1.4937    0.0746        0.6788
+21  Aligned pooled  extremity (no trust cues)   All_Beauty               1.2554  1.0149   1.5528    0.0360        0.6788
+                          model     category               IRR of         at extremity   stars     IRR  CI_low  CI_high       p
+0                   Separate NB   All_Beauty             verified                    0       3  1.6672  0.9705   2.8639  0.0641
+1                   Separate NB   All_Beauty             verified                    1  2 or 4  1.6948  1.2724   2.2576  0.0003
+2                   Separate NB   All_Beauty             verified                    2  1 or 5  1.7230  1.4311   2.0744  0.0000
+3                   Separate NB   All_Beauty            has_image                    0       3  2.1507  1.4559   3.1769  0.0001
+4                   Separate NB   All_Beauty            has_image                    1  2 or 4  2.3161  1.8799   2.8535  0.0000
+5                   Separate NB   All_Beauty            has_image                    2  1 or 5  2.4942  2.0413   3.0476  0.0000
+6                   Separate NB   All_Beauty  extremity (+1 step)  verified=0, image=0          1.2369  0.9461   1.6171  0.1200
+7                   Separate NB   All_Beauty  extremity (+1 step)  verified=1, image=0          1.2575  1.0987   1.4392  0.0009
+8                   Separate NB   All_Beauty  extremity (+1 step)  verified=0, image=1          1.3321  0.9768   1.8165  0.0700
+9                   Separate NB  Electronics             verified                    0       3  0.9696  0.5826   1.6135  0.9053
+10                  Separate NB  Electronics             verified                    1  2 or 4  0.9801  0.7405   1.2972  0.8884
+11                  Separate NB  Electronics             verified                    2  1 or 5  0.9908  0.7128   1.3773  0.9563
+12                  Separate NB  Electronics            has_image                    0       3  1.5012  0.9016   2.4997  0.1184
+13                  Separate NB  Electronics            has_image                    1  2 or 4  2.1504  1.6452   2.8108  0.0000
+14                  Separate NB  Electronics            has_image                    2  1 or 5  3.0803  2.3152   4.0982  0.0000
+15                  Separate NB  Electronics  extremity (+1 step)  verified=0, image=0          1.2111  0.9114   1.6094  0.1867
+16                  Separate NB  Electronics  extremity (+1 step)  verified=1, image=0          1.2243  1.0595   1.4148  0.0061
+17                  Separate NB  Electronics  extremity (+1 step)  verified=0, image=1          1.7348  1.1495   2.6182  0.0087
+18  Pooled with three-way terms  Electronics             verified                    0       3  1.0118  0.6119   1.6729  0.9636
+19  Pooled with three-way terms   All_Beauty             verified                    0       3  1.6454  0.9773   2.7701  0.0610
+20  Pooled with three-way terms  Electronics             verified                    1  2 or 4  1.0163  0.7726   1.3368  0.9081
+21  Pooled with three-way terms   All_Beauty             verified                    1  2 or 4  1.6598  1.2612   2.1845  0.0003
+22  Pooled with three-way terms  Electronics             verified                    2  1 or 5  1.0208  0.7339   1.4198  0.9027
+23  Pooled with three-way terms   All_Beauty             verified                    2  1 or 5  1.6744  1.3843   2.0253  0.0000
+24  Pooled with three-way terms  Electronics            has_image                    0       3  1.5705  0.9451   2.6098  0.0815
+25  Pooled with three-way terms   All_Beauty            has_image                    0       3  2.1202  1.4337   3.1355  0.0002
+26  Pooled with three-way terms  Electronics            has_image                    1  2 or 4  2.2074  1.6931   2.8778  0.0000
+27  Pooled with three-way terms   All_Beauty            has_image                    1  2 or 4  2.2889  1.8617   2.8141  0.0000
+28  Pooled with three-way terms  Electronics            has_image                    2  1 or 5  3.1024  2.3347   4.1225  0.0000
+29  Pooled with three-way terms   All_Beauty            has_image                    2  1 or 5  2.4710  2.0332   3.0031  0.0000
+
+##### 2. AROUSAL CURVE
+                                                                 0                      1
+category                                                All_Beauty            Electronics
+b_arousal                                                 0.037327              -0.079398
+p_arousal                                                  0.54509               0.323449
+b_arousal_sq                                             -0.006856               0.026461
+p_arousal_sq                                              0.722879               0.094318
+turning point (raw arousal)                               5.260489               4.591747
+turning point 95% sim interval                      [-1.81, 10.51]           [2.10, 7.46]
+turning point inside 1st-99th pct range                       True                   True
+observed 1st-99th pct                                 [3.17, 5.54]           [3.25, 5.36]
+shape                                    concave (inverted-U type)        convex (U-type)
+slope (log count per SD) at 10th pct                      0.051047              -0.133139
+slope (log count per SD) at 50th pct                      0.039585              -0.086648
+slope (log count per SD) at 90th pct                      0.021442              -0.021551
+predicted votes at 1st/50th/99th pct         0.844 / 0.923 / 0.975  1.143 / 0.908 / 0.933
+
+##### 7. EXTREME COUNTS AND REFERENCE DATE
+  [All_Beauty Drop single max-vote review (354 votes)] N=19310 converged=True finite SEs=True alpha=4.339 AIC=39827.7 BIC=39953.6
+  [All_Beauty Cap votes at 99.9th pct (47)] N=19311 converged=True finite SEs=True alpha=4.107 AIC=39550.8 BIC=39676.7
+  [Electronics Drop single max-vote review (1268 votes)] N=19260 converged=True finite SEs=True alpha=4.880 AIC=34224.7 BIC=34350.6
+  [Electronics Cap votes at 99.9th pct (104)] N=19261 converged=True finite SEs=True alpha=4.703 AIC=34061.5 BIC=34187.4
+  [pooled aligned interaction, capped 99.9th] N=38572 converged=True finite SEs=True alpha=4.377 AIC=73645.2 BIC=73850.7
+  [pooled aligned interaction, common reference date 2023-09-09] N=38572 converged=True finite SEs=True alpha=4.740 AIC=74439.4 BIC=74644.9
+specification                     Cap votes at 99.9th pct (104)  Cap votes at 99.9th pct (47)  Drop single max-vote review (1268 votes)  Drop single max-vote review (354 votes)  Pooled aligned (primary)  Pooled aligned, common age reference 2023-09-09  Pooled aligned, votes capped at 99.9th pct  Primary (uncapped)
+category    term                                                                                                                                                                                                                                                                                                           
+All_Beauty  age_years_z                                     NaN                         1.290                                       NaN                                    1.255                       NaN                                              NaN                                         NaN               1.235
+            extremity                                       NaN                         1.269                                       NaN                                    1.238                       NaN                                              NaN                                         NaN               1.237
+            has_image                                       NaN                         2.110                                       NaN                                    2.083                       NaN                                              NaN                                         NaN               2.151
+            has_image:extremity                             NaN                         1.130                                       NaN                                    1.123                       NaN                                              NaN                                         NaN               1.077
+            log_length_z                                    NaN                         2.018                                       NaN                                    2.097                       NaN                                              NaN                                         NaN               2.113
+            negative                                        NaN                         1.024                                       NaN                                    0.903                       NaN                                              NaN                                         NaN               0.844
+            sentiment_z                                     NaN                         0.931                                       NaN                                    0.879                       NaN                                              NaN                                         NaN               0.861
+            verified                                        NaN                         1.869                                       NaN                                    1.737                       NaN                                              NaN                                         NaN               1.667
+            verified:extremity                              NaN                         0.940                                       NaN                                    0.982                       NaN                                              NaN                                         NaN               1.017
+Electronics age_years_z                                   1.205                           NaN                                     1.219                                      NaN                       NaN                                              NaN                                         NaN               1.216
+            extremity                                     1.183                           NaN                                     1.200                                      NaN                       NaN                                              NaN                                         NaN               1.211
+            has_image                                     1.619                           NaN                                     1.528                                      NaN                       NaN                                              NaN                                         NaN               1.501
+            has_image:extremity                           1.387                           NaN                                     1.434                                      NaN                       NaN                                              NaN                                         NaN               1.432
+            log_length_z                                  2.660                           NaN                                     2.801                                      NaN                       NaN                                              NaN                                         NaN               2.864
+            negative                                      1.446                           NaN                                     1.448                                      NaN                       NaN                                              NaN                                         NaN               1.584
+            sentiment_z                                   0.934                           NaN                                     0.917                                      NaN                       NaN                                              NaN                                         NaN               0.926
+            verified                                      0.903                           NaN                                     0.956                                      NaN                       NaN                                              NaN                                         NaN               0.970
+            verified:extremity                            1.013                           NaN                                     0.997                                      NaN                       NaN                                              NaN                                         NaN               1.011
+Pooled      hedonic:arousal_z                               NaN                           NaN                                       NaN                                      NaN                     1.088                                            1.088                                       1.061                 NaN
+            hedonic:extremity                               NaN                           NaN                                       NaN                                      NaN                     1.037                                            1.037                                       1.002                 NaN
+            hedonic:has_image                               NaN                           NaN                                       NaN                                      NaN                     0.855                                            0.855                                       0.872                 NaN
+            hedonic:log_length_z                            NaN                           NaN                                       NaN                                      NaN                     0.787                                            0.787                                       0.811                 NaN
+            hedonic:negative                                NaN                           NaN                                       NaN                                      NaN                     0.534                                            0.534                                       0.707                 NaN
+            hedonic:sentiment_z                             NaN                           NaN                                       NaN                                      NaN                     0.935                                            0.935                                       1.005                 NaN
+            hedonic:verified                                NaN                           NaN                                       NaN                                      NaN                     1.644                                            1.644                                       1.666                 NaN
+
+##### 5. INCREMENTAL VALUE OF THE THREE TEXT VARIABLES (NB, identical rows)
+  [All_Beauty core NB] N=19311 converged=True finite SEs=True alpha=4.549 AIC=40094.8 BIC=40197.1
+  [Electronics core NB] N=19261 converged=True finite SEs=True alpha=4.981 AIC=34338.4 BIC=34440.6
+      category      N    AIC core  AIC extended    BIC core  BIC extended  clustered Wald chi2 (3 text terms)  df       p
+0   All_Beauty  19311  40094.7759    40093.3629  40197.0655    40219.2578                              3.0493   3  0.3841
+1  Electronics  19261  34338.3706    34329.6373  34440.6265    34455.4907                              3.5067   3  0.3199
+
+##### 6. PREDICTIVE VALIDATION
+       category                                            split                                     model  train N  test N  train 90th pct votes   threshold  train positive %  test positive %    AUC  PR-AUC (avg precision)      AUC 95% CI
+0    All_Beauty               Random 70/30 (stratified, seed 14)                               Length only    13517    5794                   2.0  >= 2 votes            13.006           12.996  0.721                   0.275  [0.703, 0.741]
+1    All_Beauty               Random 70/30 (stratified, seed 14)  Posting-time core (no age, no text vars)    13517    5794                   2.0  >= 2 votes            13.006           12.996  0.722                   0.301  [0.703, 0.741]
+2    All_Beauty               Random 70/30 (stratified, seed 14)            Posting-time extended (no age)    13517    5794                   2.0  >= 2 votes            13.006           12.996  0.722                   0.301  [0.703, 0.742]
+3    All_Beauty               Random 70/30 (stratified, seed 14)                      Full core (with age)    13517    5794                   2.0  >= 2 votes            13.006           12.996  0.729                   0.315  [0.711, 0.749]
+4    All_Beauty               Random 70/30 (stratified, seed 14)                  Full extended (with age)    13517    5794                   2.0  >= 2 votes            13.006           12.996  0.730                   0.315  [0.711, 0.749]
+5    All_Beauty         Product-group 70/30 (unseen parent_asin)                               Length only    13377    5934                   2.0  >= 2 votes            12.910           13.212  0.740                   0.321  [0.721, 0.757]
+6    All_Beauty         Product-group 70/30 (unseen parent_asin)  Posting-time core (no age, no text vars)    13377    5934                   2.0  >= 2 votes            12.910           13.212  0.748                   0.337  [0.728, 0.767]
+7    All_Beauty         Product-group 70/30 (unseen parent_asin)            Posting-time extended (no age)    13377    5934                   2.0  >= 2 votes            12.910           13.212  0.749                   0.337  [0.728, 0.767]
+8    All_Beauty         Product-group 70/30 (unseen parent_asin)                      Full core (with age)    13377    5934                   2.0  >= 2 votes            12.910           13.212  0.757                   0.361  [0.737, 0.775]
+9    All_Beauty         Product-group 70/30 (unseen parent_asin)                  Full extended (with age)    13377    5934                   2.0  >= 2 votes            12.910           13.212  0.757                   0.362  [0.737, 0.775]
+10   All_Beauty  Chronological (test = reviews after 2020-11-23)                               Length only    13517    5794                   2.0  >= 2 votes            14.641            9.182  0.700                   0.191  [0.676, 0.724]
+11   All_Beauty  Chronological (test = reviews after 2020-11-23)  Posting-time core (no age, no text vars)    13517    5794                   2.0  >= 2 votes            14.641            9.182  0.709                   0.213  [0.687, 0.731]
+12   All_Beauty  Chronological (test = reviews after 2020-11-23)            Posting-time extended (no age)    13517    5794                   2.0  >= 2 votes            14.641            9.182  0.709                   0.213  [0.686, 0.732]
+13   All_Beauty  Chronological (test = reviews after 2020-11-23)                      Full core (with age)    13517    5794                   2.0  >= 2 votes            14.641            9.182  0.707                   0.214  [0.684, 0.729]
+14   All_Beauty  Chronological (test = reviews after 2020-11-23)                  Full extended (with age)    13517    5794                   2.0  >= 2 votes            14.641            9.182  0.707                   0.214  [0.683, 0.729]
+15  Electronics               Random 70/30 (stratified, seed 14)                               Length only    13482    5779                   2.0  >= 2 votes            10.577           10.573  0.796                   0.379  [0.778, 0.815]
+16  Electronics               Random 70/30 (stratified, seed 14)  Posting-time core (no age, no text vars)    13482    5779                   2.0  >= 2 votes            10.577           10.573  0.810                   0.391  [0.793, 0.829]
+17  Electronics               Random 70/30 (stratified, seed 14)            Posting-time extended (no age)    13482    5779                   2.0  >= 2 votes            10.577           10.573  0.810                   0.391  [0.792, 0.829]
+18  Electronics               Random 70/30 (stratified, seed 14)                      Full core (with age)    13482    5779                   2.0  >= 2 votes            10.577           10.573  0.813                   0.412  [0.796, 0.833]
+19  Electronics               Random 70/30 (stratified, seed 14)                  Full extended (with age)    13482    5779                   2.0  >= 2 votes            10.577           10.573  0.813                   0.412  [0.796, 0.832]
+20  Electronics         Product-group 70/30 (unseen parent_asin)                               Length only    13588    5673                   2.0  >= 2 votes            10.274           11.299  0.804                   0.435  [0.786, 0.822]
+21  Electronics         Product-group 70/30 (unseen parent_asin)  Posting-time core (no age, no text vars)    13588    5673                   2.0  >= 2 votes            10.274           11.299  0.812                   0.429  [0.795, 0.830]
+22  Electronics         Product-group 70/30 (unseen parent_asin)            Posting-time extended (no age)    13588    5673                   2.0  >= 2 votes            10.274           11.299  0.812                   0.427  [0.794, 0.829]
+23  Electronics         Product-group 70/30 (unseen parent_asin)                      Full core (with age)    13588    5673                   2.0  >= 2 votes            10.274           11.299  0.819                   0.445  [0.801, 0.836]
+24  Electronics         Product-group 70/30 (unseen parent_asin)                  Full extended (with age)    13588    5673                   2.0  >= 2 votes            10.274           11.299  0.819                   0.443  [0.801, 0.836]
+25  Electronics  Chronological (test = reviews after 2020-10-13)                               Length only    13482    5779                   2.0  >= 2 votes            11.690            7.977  0.766                   0.273  [0.743, 0.789]
+26  Electronics  Chronological (test = reviews after 2020-10-13)  Posting-time core (no age, no text vars)    13482    5779                   2.0  >= 2 votes            11.690            7.977  0.775                   0.259  [0.754, 0.797]
+27  Electronics  Chronological (test = reviews after 2020-10-13)            Posting-time extended (no age)    13482    5779                   2.0  >= 2 votes            11.690            7.977  0.775                   0.257  [0.754, 0.796]
+28  Electronics  Chronological (test = reviews after 2020-10-13)                      Full core (with age)    13482    5779                   2.0  >= 2 votes            11.690            7.977  0.775                   0.260  [0.754, 0.796]
+29  Electronics  Chronological (test = reviews after 2020-10-13)                  Full extended (with age)    13482    5779                   2.0  >= 2 votes            11.690            7.977  0.775                   0.259  [0.754, 0.796]
+       category                                            split                                                                     comparison  AUC difference paired bootstrap 95% CI  share of bootstrap diffs > 0
+0    All_Beauty               Random 70/30 (stratified, seed 14)                     Posting-time core (no age, no text vars) minus Length only          0.0006       [-0.0067, 0.0080]                         0.549
+1    All_Beauty               Random 70/30 (stratified, seed 14)  Posting-time extended (no age) minus Posting-time core (no age, no text vars)          0.0004       [-0.0006, 0.0014]                         0.805
+2    All_Beauty               Random 70/30 (stratified, seed 14)                            Full extended (with age) minus Full core (with age)          0.0007       [-0.0003, 0.0016]                         0.931
+3    All_Beauty               Random 70/30 (stratified, seed 14)                  Full extended (with age) minus Posting-time extended (no age)          0.0073       [-0.0005, 0.0146]                         0.969
+4    All_Beauty         Product-group 70/30 (unseen parent_asin)                     Posting-time core (no age, no text vars) minus Length only          0.0085        [0.0011, 0.0155]                         0.986
+5    All_Beauty         Product-group 70/30 (unseen parent_asin)  Posting-time extended (no age) minus Posting-time core (no age, no text vars)          0.0003       [-0.0009, 0.0015]                         0.706
+6    All_Beauty         Product-group 70/30 (unseen parent_asin)                            Full extended (with age) minus Full core (with age)          0.0002       [-0.0009, 0.0014]                         0.650
+7    All_Beauty         Product-group 70/30 (unseen parent_asin)                  Full extended (with age) minus Posting-time extended (no age)          0.0082        [0.0021, 0.0149]                         0.993
+8    All_Beauty  Chronological (test = reviews after 2020-11-23)                     Posting-time core (no age, no text vars) minus Length only          0.0091       [-0.0009, 0.0199]                         0.963
+9    All_Beauty  Chronological (test = reviews after 2020-11-23)  Posting-time extended (no age) minus Posting-time core (no age, no text vars)         -0.0003       [-0.0021, 0.0015]                         0.383
+10   All_Beauty  Chronological (test = reviews after 2020-11-23)                            Full extended (with age) minus Full core (with age)         -0.0003       [-0.0023, 0.0017]                         0.375
+11   All_Beauty  Chronological (test = reviews after 2020-11-23)                  Full extended (with age) minus Posting-time extended (no age)         -0.0026      [-0.0050, -0.0001]                         0.019
+12  Electronics               Random 70/30 (stratified, seed 14)                     Posting-time core (no age, no text vars) minus Length only          0.0142        [0.0079, 0.0208]                         1.000
+13  Electronics               Random 70/30 (stratified, seed 14)  Posting-time extended (no age) minus Posting-time core (no age, no text vars)         -0.0004       [-0.0014, 0.0006]                         0.222
+14  Electronics               Random 70/30 (stratified, seed 14)                            Full extended (with age) minus Full core (with age)         -0.0003       [-0.0012, 0.0006]                         0.232
+15  Electronics               Random 70/30 (stratified, seed 14)                  Full extended (with age) minus Posting-time extended (no age)          0.0035       [-0.0016, 0.0088]                         0.896
+16  Electronics         Product-group 70/30 (unseen parent_asin)                     Posting-time core (no age, no text vars) minus Length only          0.0087        [0.0029, 0.0148]                         1.000
+17  Electronics         Product-group 70/30 (unseen parent_asin)  Posting-time extended (no age) minus Posting-time core (no age, no text vars)         -0.0004       [-0.0018, 0.0009]                         0.288
+18  Electronics         Product-group 70/30 (unseen parent_asin)                            Full extended (with age) minus Full core (with age)         -0.0006       [-0.0020, 0.0007]                         0.169
+19  Electronics         Product-group 70/30 (unseen parent_asin)                  Full extended (with age) minus Posting-time extended (no age)          0.0064        [0.0013, 0.0114]                         0.996
+20  Electronics  Chronological (test = reviews after 2020-10-13)                     Posting-time core (no age, no text vars) minus Length only          0.0096       [-0.0006, 0.0197]                         0.964
+21  Electronics  Chronological (test = reviews after 2020-10-13)  Posting-time extended (no age) minus Posting-time core (no age, no text vars)         -0.0004       [-0.0021, 0.0011]                         0.293
+22  Electronics  Chronological (test = reviews after 2020-10-13)                            Full extended (with age) minus Full core (with age)         -0.0004       [-0.0021, 0.0011]                         0.318
+23  Electronics  Chronological (test = reviews after 2020-10-13)                  Full extended (with age) minus Posting-time extended (no age)         -0.0002       [-0.0022, 0.0019]                         0.419
+       category                 term        OR    CI_low   CI_high  p (unrounded)      AIC core  AIC extended      BIC core  BIC extended  joint clustered Wald chi2(3) text   joint p
+0    All_Beauty      contrast_marker  0.865300  0.776275  0.964536       0.009006  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+1    All_Beauty      purchase_advice  0.978115  0.835908  1.144515       0.782513  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+2    All_Beauty    absolutist_rate_z  0.979749  0.925628  1.037033       0.480382  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+3    All_Beauty             verified  3.025736  1.914682  4.781514       0.000002  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+4    All_Beauty            extremity  1.454658  1.128017  1.875884       0.003873  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+5    All_Beauty   verified:extremity  0.761925  0.588462  0.986520       0.039119  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+6    All_Beauty  has_image:extremity  1.014753  0.820773  1.254578       0.892376  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+7    All_Beauty    I(arousal_z ** 2)  1.018244  0.987119  1.050351       0.253691  13068.824338  13067.531430  13163.245500  13185.557883                           7.223489  0.065105
+8   Electronics      contrast_marker  1.065297  0.945205  1.200647       0.299959  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+9   Electronics      purchase_advice  1.103902  0.947709  1.285836       0.204096  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+10  Electronics    absolutist_rate_z  0.948165  0.867647  1.036155       0.239775  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+11  Electronics             verified  1.336672  0.851204  2.099016       0.207567  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+12  Electronics            extremity  1.243623  0.970183  1.594130       0.085247  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+13  Electronics   verified:extremity  0.907767  0.698501  1.179728       0.469216  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+14  Electronics  has_image:extremity  1.469766  1.033994  2.089190       0.031851  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+15  Electronics    I(arousal_z ** 2)  1.060738  1.029399  1.093030       0.000116  10253.366577  10255.295484  10347.756629  10373.283048                           3.901529  0.272295
+
+Warnings captured: 0
+DONE

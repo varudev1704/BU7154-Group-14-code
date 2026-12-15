@@ -1,0 +1,25 @@
+category,split,comparison,AUC difference,paired bootstrap 95% CI,share of bootstrap diffs > 0
+All_Beauty,"Random 70/30 (stratified, seed 14)","Posting-time core (no age, no text vars) minus Length only",0.0006233085248110726,"[-0.0067, 0.0080]",0.549
+All_Beauty,"Random 70/30 (stratified, seed 14)","Posting-time extended (no age) minus Posting-time core (no age, no text vars)",0.0004475913709441892,"[-0.0006, 0.0014]",0.805
+All_Beauty,"Random 70/30 (stratified, seed 14)",Full extended (with age) minus Full core (with age),0.0006965459592562784,"[-0.0003, 0.0016]",0.931
+All_Beauty,"Random 70/30 (stratified, seed 14)",Full extended (with age) minus Posting-time extended (no age),0.007305697529922717,"[-0.0005, 0.0146]",0.969
+All_Beauty,Product-group 70/30 (unseen parent_asin),"Posting-time core (no age, no text vars) minus Length only",0.008470626114523538,"[0.0011, 0.0155]",0.986
+All_Beauty,Product-group 70/30 (unseen parent_asin),"Posting-time extended (no age) minus Posting-time core (no age, no text vars)",0.00032482167624325875,"[-0.0009, 0.0015]",0.706
+All_Beauty,Product-group 70/30 (unseen parent_asin),Full extended (with age) minus Full core (with age),0.0002214186645531635,"[-0.0009, 0.0014]",0.65
+All_Beauty,Product-group 70/30 (unseen parent_asin),Full extended (with age) minus Posting-time extended (no age),0.008184565088171225,"[0.0021, 0.0149]",0.993
+All_Beauty,Chronological (test = reviews after 2020-11-23),"Posting-time core (no age, no text vars) minus Length only",0.009063243913660868,"[-0.0009, 0.0199]",0.963
+All_Beauty,Chronological (test = reviews after 2020-11-23),"Posting-time extended (no age) minus Posting-time core (no age, no text vars)",-0.0002814904993383438,"[-0.0021, 0.0015]",0.383
+All_Beauty,Chronological (test = reviews after 2020-11-23),Full extended (with age) minus Full core (with age),-0.00029756546440229403,"[-0.0023, 0.0017]",0.375
+All_Beauty,Chronological (test = reviews after 2020-11-23),Full extended (with age) minus Posting-time extended (no age),-0.0026221840233423555,"[-0.0050, -0.0001]",0.019
+Electronics,"Random 70/30 (stratified, seed 14)","Posting-time core (no age, no text vars) minus Length only",0.014172257325705706,"[0.0079, 0.0208]",1.0
+Electronics,"Random 70/30 (stratified, seed 14)","Posting-time extended (no age) minus Posting-time core (no age, no text vars)",-0.00038335495280039655,"[-0.0014, 0.0006]",0.222
+Electronics,"Random 70/30 (stratified, seed 14)",Full extended (with age) minus Full core (with age),-0.0003166914108220231,"[-0.0012, 0.0006]",0.232
+Electronics,"Random 70/30 (stratified, seed 14)",Full extended (with age) minus Posting-time extended (no age),0.003520025031289231,"[-0.0016, 0.0088]",0.896
+Electronics,Product-group 70/30 (unseen parent_asin),"Posting-time core (no age, no text vars) minus Length only",0.00866234569891533,"[0.0029, 0.0148]",1.0
+Electronics,Product-group 70/30 (unseen parent_asin),"Posting-time extended (no age) minus Posting-time core (no age, no text vars)",-0.00037358410075671866,"[-0.0018, 0.0009]",0.288
+Electronics,Product-group 70/30 (unseen parent_asin),Full extended (with age) minus Full core (with age),-0.000592774108420624,"[-0.0020, 0.0007]",0.169
+Electronics,Product-group 70/30 (unseen parent_asin),Full extended (with age) minus Posting-time extended (no age),0.006429211858458461,"[0.0013, 0.0114]",0.996
+Electronics,Chronological (test = reviews after 2020-10-13),"Posting-time core (no age, no text vars) minus Length only",0.009590071455434335,"[-0.0006, 0.0197]",0.964
+Electronics,Chronological (test = reviews after 2020-10-13),"Posting-time extended (no age) minus Posting-time core (no age, no text vars)",-0.0004103445997263311,"[-0.0021, 0.0011]",0.293
+Electronics,Chronological (test = reviews after 2020-10-13),Full extended (with age) minus Full core (with age),-0.000386686561173577,"[-0.0021, 0.0011]",0.318
+Electronics,Chronological (test = reviews after 2020-10-13),Full extended (with age) minus Posting-time extended (no age),-0.0002047644026467177,"[-0.0022, 0.0019]",0.419
